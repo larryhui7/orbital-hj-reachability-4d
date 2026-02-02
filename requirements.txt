@@ -1,0 +1,37 @@
+# =============================================================================
+# Core Scientific Computing
+# =============================================================================
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+pyyaml>=6.0
+
+# =============================================================================
+# Hamilton-Jacobi Reachability Backend (Stanford ASL)
+# =============================================================================
+# The hj_reachability library is the primary backend for HJ PDE solving.
+# GitHub: https://github.com/StanfordASL/hj_reachability
+#
+# JAX is required for hj_reachability (auto-diff and GPU acceleration).
+# For CPU-only: pip install jax jaxlib
+# For GPU (CUDA): pip install jax[cuda12] (see JAX installation docs)
+
+hj_reachability>=0.6.0
+
+# JAX - install appropriate version for your hardware:
+# CPU: pip install jax jaxlib
+# GPU (CUDA 12): pip install "jax[cuda12]"
+# GPU (CUDA 11): pip install "jax[cuda11_local]"
+# See: https://github.com/google/jax#installation
+jax>=0.4.0
+jaxlib>=0.4.0
+
+# =============================================================================
+# Development Tools
+# =============================================================================
+pytest>=7.0.0
+pytest-cov>=4.0.0
+ruff>=0.1.0
+black>=23.0.0
+mypy>=1.0.0
+types-PyYAML>=6.0.0

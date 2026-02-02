@@ -1,0 +1,87 @@
+# Default configuration for 4D planar orbital HJ reachability
+# All units are SI unless otherwise specified
+
+# Random seed for reproducibility
+seed: 42
+
+# Grid configuration
+grid:
+  # State bounds: [x, y, vx, vy] in Hill's frame
+  # Position in meters, velocity in m/s
+  bounds:
+    x: [-500.0, 500.0]
+    y: [-500.0, 500.0]
+    vx: [-2.0, 2.0]
+    vy: [-2.0, 2.0]
+  # Number of grid points per dimension
+  N: [45, 45, 25, 25]  # [N_x, N_y, N_vx, N_vy]
+
+# Dynamics parameters
+dynamics:
+  # Mean motion (rad/s) - for ISS-like orbit (~400 km altitude)
+  # n = sqrt(mu / a^3), where a ≈ 6.778e6 m
+  n: 0.00113  # rad/s
+  
+  # Maximum control acceleration (m/s^2)
+  u_max: 0.01
+  
+  # Maximum disturbance acceleration (m/s^2)
+  d_max: 0.001
+
+# Target/constraint set
+target:
+  # Keep-out zone radius (meters)
+  R_KO: 50.0
+  
+  # Target set type: 'keep_out' or 'goal'
+  type: keep_out
+
+# Time parameters
+time:
+  # Time horizon (seconds)
+  # One orbital period ≈ 5560 s for ISS
+  T: 3600.0
+  
+  # Time step for BRT computation (seconds)
+  dt: 5.0
+  
+  # Times at which to save value function snapshots (seconds)
+  save_times: [0.0, 600.0, 1200.0, 1800.0, 2400.0, 3000.0, 3600.0]
+
+# Solver settings
+solver:
+  # Accuracy level: 'low', 'medium', 'high', 'very_high'
+  accuracy: medium
+  
+  # Use GPU if available
+  use_gpu: false
+
+# Output settings
+output:
+  # Base directory for results
+  results_dir: results
+  
+  # Whether to save intermediate value function snapshots
+  save_snapshots: true
+  
+  # Figure format: 'png', 'pdf', 'svg'
+  figure_format: png
+  
+  # Figure DPI
+  figure_dpi: 150
+
+# Plotting configuration
+plotting:
+  # Velocity slices for contour plots (m/s)
+  velocity_slices:
+    vx: [0.0]
+    vy: [0.0]
+  
+  # Contour levels
+  contour_levels: 20
+  
+  # Color map
+  colormap: viridis
+  
+  # Show zero level set (BRT boundary)
+  show_zero_level: true
