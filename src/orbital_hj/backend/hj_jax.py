@@ -752,6 +752,7 @@ def compute_brt_value_function(config: BRTConfig) -> BRTSolution:
         grid,
         times,
         initial_values,
+        progress_bar=False,  # Avoid tqdm dependency
     )
 
     # result shape: (n_times, *grid.shape)

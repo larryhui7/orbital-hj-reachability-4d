@@ -1,0 +1,60 @@
+2026-02-01 21:20:20 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:20 | INFO     | brt_4d | 4D BRT COMPUTATION FOR ORBITAL COLLISION AVOIDANCE
+2026-02-01 21:20:20 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:20 | INFO     | brt_4d | Config:     configs/brt_orbital_4d.yaml
+2026-02-01 21:20:20 | INFO     | brt_4d | Output:     results/value/brt_orbital_4d_dryrun_20260201_212020
+2026-02-01 21:20:20 | INFO     | brt_4d | Dry run:    True
+2026-02-01 21:20:20 | INFO     | brt_4d | Timestamp:  20260201_212020
+2026-02-01 21:20:20 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:20 | INFO     | brt_4d | Saved config copy to config.yaml
+2026-02-01 21:20:46 | INFO     | brt_4d | Building problem configuration...
+2026-02-01 21:20:46 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:46 | INFO     | brt_4d | BRT COMPUTATION CONFIGURATION
+2026-02-01 21:20:46 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:46 | INFO     | brt_4d | Problem name:      brt_orbital_4d
+2026-02-01 21:20:46 | INFO     | brt_4d | Mean motion:       n = 0.001130 rad/s
+2026-02-01 21:20:46 | INFO     | brt_4d | Orbital period:    T = 5560.3s (92.7 min)
+2026-02-01 21:20:46 | INFO     | brt_4d | Keep-out radius:   R_KO = 50.0 m
+2026-02-01 21:20:46 | INFO     | brt_4d | Control bound:     u_max = 0.01 m/s²
+2026-02-01 21:20:46 | INFO     | brt_4d | Disturbance bound: d_max = 0.001 m/s²
+2026-02-01 21:20:46 | INFO     | brt_4d | Time horizon:      T = 60.0s (1.0 min)
+2026-02-01 21:20:46 | INFO     | brt_4d | Time step:         dt = 10.0s
+2026-02-01 21:20:46 | INFO     | brt_4d | Grid resolution:   (11, 11, 7, 7)
+2026-02-01 21:20:46 | INFO     | brt_4d | Total grid points: 5,929
+2026-02-01 21:20:46 | INFO     | brt_4d | Solver accuracy:   medium
+2026-02-01 21:20:46 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:46 | INFO     | brt_4d | Building problem...
+2026-02-01 21:20:46 | INFO     | brt_4d | Starting BRT computation...
+2026-02-01 21:20:46 | INFO     | brt_4d | (This may take a while for large grids)
+2026-02-01 21:20:46 | INFO     | brt_4d | ----------------------------------------------------------------------
+2026-02-01 21:20:47 | INFO     | brt_4d | ----------------------------------------------------------------------
+2026-02-01 21:20:47 | INFO     | brt_4d | Computation completed in 1.63s (0.03 min)
+2026-02-01 21:20:47 | INFO     | brt_4d | Saving checkpoints...
+2026-02-01 21:20:47 | INFO     | brt_4d |   Saved: V_t0060.npz (t=-60s)
+2026-02-01 21:20:47 | INFO     | brt_4d |   Saved: V_t0000.npz (t=-0s)
+2026-02-01 21:20:47 | INFO     | brt_4d |   Saved: V_t0030.npz (t=-30s)
+2026-02-01 21:20:47 | INFO     | brt_4d | Saved checkpoint index (3 checkpoints)
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:47 | INFO     | brt_4d | COMPUTATION STATISTICS
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:47 | INFO     | brt_4d | Runtime:        1.63s
+2026-02-01 21:20:47 | INFO     | brt_4d | Value range:    [-33.7944, 789.1699]
+2026-02-01 21:20:47 | INFO     | brt_4d | Checkpoints:    3
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:47 | INFO     | brt_4d | Saved metadata to metadata.json
+2026-02-01 21:20:47 | INFO     | brt_4d | 
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:47 | INFO     | brt_4d | COMPLETE
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:20:47 | INFO     | brt_4d | Results saved to: results/value/brt_orbital_4d_dryrun_20260201_212020
+2026-02-01 21:20:47 | INFO     | brt_4d | 
+2026-02-01 21:20:47 | INFO     | brt_4d | Output files:
+2026-02-01 21:20:47 | INFO     | brt_4d |   config.yaml
+2026-02-01 21:20:47 | INFO     | brt_4d |   config_effective.yaml
+2026-02-01 21:20:47 | INFO     | brt_4d |   index.json
+2026-02-01 21:20:47 | INFO     | brt_4d |   metadata.json
+2026-02-01 21:20:47 | INFO     | brt_4d |   checkpoints/
+2026-02-01 21:20:47 | INFO     | brt_4d |     V_t0000.npz
+2026-02-01 21:20:47 | INFO     | brt_4d |     V_t0030.npz
+2026-02-01 21:20:47 | INFO     | brt_4d |     V_t0060.npz
+2026-02-01 21:20:47 | INFO     | brt_4d | ======================================================================

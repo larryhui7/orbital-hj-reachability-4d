@@ -170,8 +170,25 @@ def plot_zero_levelset_contour(
 
     # Add label for legend
     if label is not None:
-        # Create a proxy artist for the legend
-        cs.collections[0].set_label(label)
+        # For matplotlib >= 3.8, use get_paths() approach
+        # For older versions, use collections
+        try:
+            # matplotlib >= 3.8
+            if hasattr(cs, 'legend_elements'):
+                handles, _ = cs.legend_elements()
+                if handles:
+                    handles[0].set_label(label)
+            else:
+                # Fallback: create a proxy line for the legend
+                from matplotlib.lines import Line2D
+                proxy = Line2D([0], [0], color=color if color else cs.colors[0],
+                              linestyle=linestyle, linewidth=linewidth, label=label)
+                ax.add_line(proxy)
+                proxy.set_visible(False)
+        except (AttributeError, IndexError):
+            # matplotlib < 3.8
+            if hasattr(cs, 'collections') and len(cs.collections) > 0:
+                cs.collections[0].set_label(label)
 
     return cs
 

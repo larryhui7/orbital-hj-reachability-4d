@@ -1,0 +1,47 @@
+control:
+  d_max: 0.001
+  u_max: 0.01
+dry_run:
+  grid:
+    N: &id001
+    - 11
+    - 11
+    - 7
+    - 7
+  time:
+    T_final: 60.0
+    checkpoints: &id002
+    - 0
+    - -30
+    - -60
+    dt: 10.0
+grid:
+  N: *id001
+  vx_bounds:
+  - -2.0
+  - 2.0
+  vy_bounds:
+  - -2.0
+  - 2.0
+  x_bounds:
+  - -500
+  - 500
+  y_bounds:
+  - -500
+  - 500
+keepout:
+  center:
+  - 0.0
+  - 0.0
+  radius: 50.0
+name: brt_orbital_4d
+orbit:
+  n: 0.00113
+solver:
+  accuracy: medium
+  backend: jax_hj
+  seed: 42
+time:
+  T_final: 60.0
+  checkpoints: *id002
+  dt: 10.0

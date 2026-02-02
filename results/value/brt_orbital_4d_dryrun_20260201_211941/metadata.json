@@ -1,0 +1,38 @@
+{
+  "experiment_name": "brt_orbital_4d_dryrun",
+  "timestamp": "20260201_211941",
+  "start_time": "2026-02-01T21:19:41.898029",
+  "config_file": "configs/brt_orbital_4d.yaml",
+  "output_dir": "results/value/brt_orbital_4d_dryrun_20260201_211941",
+  "dry_run": true,
+  "git": {
+    "commit_hash": "d41c3e1721ded7293237b213f39c9d0aa83fcc52",
+    "commit_short": "d41c3e17",
+    "branch": "main",
+    "dirty": "yes"
+  },
+  "versions": {
+    "python": "3.10.8",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "jax": "0.6.2",
+    "hj_reachability": "0.7.0",
+    "orbital_hj": "0.1.0"
+  },
+  "config_summary": {
+    "grid_N": [
+      11,
+      11,
+      7,
+      7
+    ],
+    "time_T_final": 60.0,
+    "time_dt": 10.0,
+    "keepout_radius": 50.0,
+    "control_u_max": 0.01,
+    "control_d_max": 0.001
+  },
+  "end_time": "2026-02-01T21:20:08.743891",
+  "status": "failed",
+  "error": "SolverSettings.__init__() got an unexpected keyword argument 'progress_bar'"
+}

@@ -1,0 +1,64 @@
+======================================================================
+REACHABILITY FIGURES - SLICE SUMMARY
+======================================================================
+Generated: 2026-02-01T21:22:33.473357
+Experiment: results/value/brt_orbital_4d_dryrun_20260201_212020
+
+----------------------------------------------------------------------
+GRID CONFIGURATION
+----------------------------------------------------------------------
+Shape: [11, 11, 7, 7]
+x bounds: [-500, 500] m
+y bounds: [-500, 500] m
+vx bounds: [-2.0, 2.0] m/s
+vy bounds: [-2.0, 2.0] m/s
+Keep-out radius: 50.0 m
+
+----------------------------------------------------------------------
+GRID AXES
+----------------------------------------------------------------------
+Dim 0 (x): 11 points, [-500.0000, 500.0000], step=100.0000
+Dim 1 (y): 11 points, [-500.0000, 500.0000], step=100.0000
+Dim 2 (vx): 7 points, [-2.0000, 2.0000], step=0.6667
+Dim 3 (vy): 7 points, [-2.0000, 2.0000], step=0.6667
+
+----------------------------------------------------------------------
+FIGURE SLICES
+----------------------------------------------------------------------
+
+Figure A1:
+  Requested fixed dims: {2: 0.0, 3: 0.0}
+  Actual values:        {2: 0.0, 3: 0.0}
+  Grid indices:         {2: 3, 3: 3}
+  Notes: Times: t=-0s (requested -0s), t=-30s (requested -30s), t=-60s (requested -60s)
+
+Figure A2:
+  Requested fixed dims: {2: 0.0, 3: -1.0}
+  Actual values:        {2: 0.0, 3: -0.6666666666666667}
+  Grid indices:         {2: 3, 3: 2}
+  Notes: Closing velocity=1.0 m/s. Times: t=-0s, t=-30s, t=-60s
+
+Figure B1:
+  Requested fixed dims: {0: 200.0, 1: 500.0}
+  Actual values:        {0: 200.0, 1: 500.0}
+  Grid indices:         {0: 7, 1: 10}
+  Time: t=-60.0s
+  Notes: Position slice at x=200.0m, y=500.0m
+
+Figure C1:
+  Requested fixed dims: {2: 0.0}
+  Actual values:        {2: 0.0}
+  Grid indices:         {2: 3}
+  Time: t=-60.0s
+  Notes: vy slices: vy=-0.667 (requested -1.00, idx=2); vy=-0.667 (requested -0.50, idx=2); vy=0.000 (requested 0.00, idx=3); vy=0.667 (requested 0.50, idx=4); vy=1.333 (requested 1.00, idx=5)
+
+Figure C2:
+  Requested fixed dims: {2: 0.0}
+  Actual values:        {2: 0.0}
+  Grid indices:         {2: 3}
+  Time: t=-60.0s
+  Notes: Subplot panel. vy=-0.667 (idx=2); vy=-0.667 (idx=2); vy=0.000 (idx=3); vy=0.667 (idx=4); vy=1.333 (idx=5)
+
+======================================================================
+END OF SUMMARY
+======================================================================

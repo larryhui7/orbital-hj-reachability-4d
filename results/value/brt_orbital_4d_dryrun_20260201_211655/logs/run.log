@@ -1,0 +1,57 @@
+2026-02-01 21:16:55 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:16:55 | INFO     | brt_4d | 4D BRT COMPUTATION FOR ORBITAL COLLISION AVOIDANCE
+2026-02-01 21:16:55 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:16:55 | INFO     | brt_4d | Config:     configs/brt_orbital_4d.yaml
+2026-02-01 21:16:55 | INFO     | brt_4d | Output:     results/value/brt_orbital_4d_dryrun_20260201_211655
+2026-02-01 21:16:55 | INFO     | brt_4d | Dry run:    True
+2026-02-01 21:16:55 | INFO     | brt_4d | Timestamp:  20260201_211655
+2026-02-01 21:16:55 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:16:55 | INFO     | brt_4d | Saved config copy to config.yaml
+2026-02-01 21:17:23 | INFO     | brt_4d | Building problem configuration...
+2026-02-01 21:17:23 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:17:23 | INFO     | brt_4d | BRT COMPUTATION CONFIGURATION
+2026-02-01 21:17:23 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:17:23 | INFO     | brt_4d | Problem name:      brt_orbital_4d
+2026-02-01 21:17:23 | INFO     | brt_4d | Mean motion:       n = 0.001130 rad/s
+2026-02-01 21:17:23 | INFO     | brt_4d | Orbital period:    T = 5560.3s (92.7 min)
+2026-02-01 21:17:23 | INFO     | brt_4d | Keep-out radius:   R_KO = 50.0 m
+2026-02-01 21:17:23 | INFO     | brt_4d | Control bound:     u_max = 0.01 m/s²
+2026-02-01 21:17:23 | INFO     | brt_4d | Disturbance bound: d_max = 0.001 m/s²
+2026-02-01 21:17:23 | INFO     | brt_4d | Time horizon:      T = 60.0s (1.0 min)
+2026-02-01 21:17:23 | INFO     | brt_4d | Time step:         dt = 10.0s
+2026-02-01 21:17:23 | INFO     | brt_4d | Grid resolution:   (11, 11, 7, 7)
+2026-02-01 21:17:23 | INFO     | brt_4d | Total grid points: 5,929
+2026-02-01 21:17:23 | INFO     | brt_4d | Solver accuracy:   medium
+2026-02-01 21:17:23 | INFO     | brt_4d | ======================================================================
+2026-02-01 21:17:23 | INFO     | brt_4d | Building problem...
+2026-02-01 21:17:23 | INFO     | brt_4d | Starting BRT computation...
+2026-02-01 21:17:23 | INFO     | brt_4d | (This may take a while for large grids)
+2026-02-01 21:17:23 | INFO     | brt_4d | ----------------------------------------------------------------------
+2026-02-01 21:17:24 | ERROR    | brt_4d | Computation failed with error:
+Traceback (most recent call last):
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/venv/lib/python3.10/site-packages/hj_reachability/solver.py", line 95, in _try_get_progress_bar
+    import tqdm
+ModuleNotFoundError: No module named 'tqdm'
+
+During handling of the above exception, another exception occurred:
+
+jax.errors.SimplifiedTraceback: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/scripts/run_brt_4d.py", line 580, in main
+    stats = run_brt_computation(config, output_dir, logger)
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/scripts/run_brt_4d.py", line 397, in run_brt_computation
+    solution = problem.solve()
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/src/orbital_hj/problem/brt_collision_avoidance.py", line 501, in solve
+    return self._solve_jax_hj()
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/src/orbital_hj/problem/brt_collision_avoidance.py", line 549, in _solve_jax_hj
+    return compute_brt_value_function(backend_config)
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/src/orbital_hj/backend/hj_jax.py", line 749, in compute_brt_value_function
+    result = hj.solve(
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/venv/lib/python3.10/site-packages/hj_reachability/solver.py", line 81, in solve
+    with (_try_get_progress_bar(times[0], times[-1])
+  File "/Users/larryhui/Desktop/orbital-hj-reachability-4d/venv/lib/python3.10/site-packages/hj_reachability/solver.py", line 97, in _try_get_progress_bar
+    raise ImportError("The option `progress_bar=True` requires the 'tqdm' package to be installed.")
+ImportError: The option `progress_bar=True` requires the 'tqdm' package to be installed.

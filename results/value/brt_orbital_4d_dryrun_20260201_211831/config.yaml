@@ -1,0 +1,116 @@
+# =============================================================================
+# BRT Collision Avoidance Configuration for 4D Planar Orbital Dynamics
+# =============================================================================
+# This configuration defines the backward reachable tube (BRT) computation
+# for spacecraft collision avoidance in the Hill/CWH frame.
+
+# Experiment name (used for output folder naming)
+name: brt_orbital_4d
+
+# =============================================================================
+# Orbital Parameters
+# =============================================================================
+orbit:
+  # Mean motion n (rad/s) - directly specified
+  # ISS-like orbit: n ≈ 0.00113 rad/s (period ≈ 92 min)
+  n: 0.00113
+  
+  # Alternative: specify altitude_km instead of n
+  # altitude_km: 400
+
+# =============================================================================
+# Keep-Out Zone
+# =============================================================================
+keepout:
+  # Keep-out zone radius (meters)
+  radius: 50.0
+  
+  # Center position in Hill frame (meters)
+  # [0, 0] = target spacecraft location
+  center: [0.0, 0.0]
+
+# =============================================================================
+# Control and Disturbance Bounds
+# =============================================================================
+control:
+  # Maximum control acceleration (m/s²)
+  # Typical small satellite: 0.001 - 0.1 m/s²
+  u_max: 0.01
+  
+  # Maximum disturbance acceleration (m/s²)
+  # Models unmodeled dynamics, atmospheric drag, etc.
+  d_max: 0.001
+
+# =============================================================================
+# Time Parameters
+# =============================================================================
+time:
+  # Time horizon (seconds)
+  # 60 minutes = 3600 seconds (about 2/3 of an ISS orbit)
+  T_final: 3600.0
+  
+  # Integration time step (seconds)
+  # Smaller = more accurate but slower
+  dt: 5.0
+  
+  # Checkpoint times (seconds, as negative values = time before target)
+  # These are times at which to save value function snapshots
+  checkpoints:
+    - 0       # t = 0 (initial = target set)
+    - -600    # t = -10 min
+    - -1200   # t = -20 min
+    - -1800   # t = -30 min
+    - -2400   # t = -40 min
+    - -3000   # t = -50 min
+    - -3600   # t = -60 min (final)
+
+# =============================================================================
+# Computational Grid
+# =============================================================================
+grid:
+  # Position bounds (meters)
+  # Should be large enough to contain the BRT at final time
+  x_bounds: [-500, 500]
+  y_bounds: [-500, 500]
+  
+  # Velocity bounds (m/s)
+  # Typical relative velocities for proximity ops
+  vx_bounds: [-2.0, 2.0]
+  vy_bounds: [-2.0, 2.0]
+  
+  # Grid resolution [Nx, Ny, Nvx, Nvy]
+  # Higher = more accurate but uses more memory and time
+  # Memory ≈ 8 bytes * Nx * Ny * Nvx * Nvy * (n_checkpoints)
+  # 
+  # Examples:
+  #   [25, 25, 15, 15] = 140,625 points (fast, ~1 MB)
+  #   [45, 45, 25, 25] = 1,265,625 points (medium, ~10 MB)
+  #   [65, 65, 35, 35] = 5,175,625 points (high res, ~40 MB)
+  #   [81, 81, 41, 41] = 11,029,041 points (very high, ~88 MB)
+  N: [45, 45, 25, 25]
+
+# =============================================================================
+# Solver Settings
+# =============================================================================
+solver:
+  # Backend: currently only "jax_hj" supported
+  backend: jax_hj
+  
+  # Accuracy level: low, medium, high, very_high
+  # Higher accuracy = smaller numerical errors but slower
+  accuracy: medium
+  
+  # Random seed for reproducibility
+  seed: 42
+
+# =============================================================================
+# Dry Run Configuration (for quick testing)
+# =============================================================================
+# These values are used when --dry-run flag is passed
+dry_run:
+  grid:
+    N: [11, 11, 7, 7]
+  time:
+    T_final: 60.0
+    dt: 10.0
+    checkpoints: [0, -30, -60]

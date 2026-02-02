@@ -1,0 +1,38 @@
+{
+  "n_checkpoints": 3,
+  "checkpoints": [
+    {
+      "time": 0,
+      "time_label": "t=-0s",
+      "file": "checkpoints/V_t0000.npz",
+      "shape": [
+        11,
+        11,
+        7,
+        7
+      ]
+    },
+    {
+      "time": -30,
+      "time_label": "t=-30s",
+      "file": "checkpoints/V_t0030.npz",
+      "shape": [
+        11,
+        11,
+        7,
+        7
+      ]
+    },
+    {
+      "time": -60.0,
+      "time_label": "t=-60s",
+      "file": "checkpoints/V_t0060.npz",
+      "shape": [
+        11,
+        11,
+        7,
+        7
+      ]
+    }
+  ]
+}
